@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triageai"
+version = "0.1.0"
+description = "Suggests likely files and similar past bugs for a new bug report"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]>=3.2", "httpx>=0.27", "fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools]
+packages = ["triageai"]
+
+[tool.setuptools.package-data]
+triageai = ["schema.sql", "weights.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]

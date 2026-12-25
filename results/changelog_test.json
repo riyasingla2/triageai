@@ -1,0 +1,1613 @@
+{
+  "source": "changelog",
+  "usable_bugs": 646,
+  "skipped": {
+    "same fix as another bug": 27,
+    "bulk change": 4,
+    "no existing source file changed": 14
+  },
+  "weights": {
+    "code": 1.0,
+    "graph": 0.25,
+    "prior": 0.0
+  },
+  "dev": {
+    "n": 100,
+    "mrr": 0.7205402236652236
+  },
+  "split": "test",
+  "n": 100,
+  "files_to_choose_from": 80.74,
+  "systems": {
+    "code search (BM25 baseline)": {
+      "hit@1": {
+        "mean": 0.69,
+        "ci95": [
+          0.6,
+          0.78
+        ]
+      },
+      "hit@5": {
+        "mean": 0.91,
+        "ci95": [
+          0.85,
+          0.96
+        ]
+      },
+      "recall@5": {
+        "mean": 0.8561666666666666,
+        "ci95": [
+          0.7916666666666667,
+          0.9146666666666667
+        ]
+      },
+      "mrr": {
+        "mean": 0.7832945123503947,
+        "ci95": [
+          0.7143158008658008,
+          0.8465525210084034
+        ]
+      }
+    },
+    "most-fixed files (no bug text)": {
+      "hit@1": {
+        "mean": 0.1,
+        "ci95": [
+          0.05,
+          0.16
+        ]
+      },
+      "hit@5": {
+        "mean": 0.33,
+        "ci95": [
+          0.24,
+          0.42
+        ]
+      },
+      "recall@5": {
+        "mean": 0.256,
+        "ci95": [
+          0.17966666666666664,
+          0.3356666666666667
+        ]
+      },
+      "mrr": {
+        "mean": 0.21130277045217913,
+        "ci95": [
+          0.15900632379381482,
+          0.2676890432307436
+        ]
+      }
+    },
+    "graph only": {
+      "hit@1": {
+        "mean": 0.53,
+        "ci95": [
+          0.43,
+          0.63
+        ]
+      },
+      "hit@5": {
+        "mean": 0.82,
+        "ci95": [
+          0.74,
+          0.89
+        ]
+      },
+      "recall@5": {
+        "mean": 0.7588333333333334,
+        "ci95": [
+          0.6788333333333334,
+          0.8334999999999999
+        ]
+      },
+      "mrr": {
+        "mean": 0.6596475468975469,
+        "ci95": [
+          0.5820678210678211,
+          0.7373333333333334
+        ]
+      }
+    },
+    "hybrid (weights tuned on dev)": {
+      "hit@1": {
+        "mean": 0.75,
+        "ci95": [
+          0.66,
+          0.83
+        ]
+      },
+      "hit@5": {
+        "mean": 0.92,
+        "ci95": [
+          0.86,
+          0.97
+        ]
+      },
+      "recall@5": {
+        "mean": 0.8798333333333334,
+        "ci95": [
+          0.818,
+          0.9336666666666666
+        ]
+      },
+      "mrr": {
+        "mean": 0.8276491276060143,
+        "ci95": [
+          0.7640925449729611,
+          0.8864169898728723
+        ]
+      }
+    }
+  },
+  "hybrid_minus_baseline": {
+    "hit@1": {
+      "mean": 0.06,
+      "ci95": [
+        0.0,
+        0.13
+      ]
+    },
+    "hit@5": {
+      "mean": 0.01,
+      "ci95": [
+        0.0,
+        0.03
+      ]
+    },
+    "recall@5": {
+      "mean": 0.023666666666666666,
+      "ci95": [
+        0.00033333333333333435,
+        0.05266666666666667
+      ]
+    },
+    "mrr": {
+      "mean": 0.04435461525561956,
+      "ci95": [
+        0.008572001527883882,
+        0.08333447924624396
+      ]
+    }
+  },
+  "cases": [
+    {
+      "bug": 14638,
+      "fix": "7660d7d5ce47cc4fcf3f5672954484744c9b59c8",
+      "truth": [
+        "src/_pytest/config/findpaths.py"
+      ],
+      "top5": [
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 14637,
+      "fix": "3fa8d9b15b733aadb8a043cca3e98447804e1f28",
+      "truth": [
+        "src/_pytest/assertion/compare_text.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/compare_text.py",
+        "src/_pytest/assertion/util.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 14700,
+      "fix": "e7355d70771b5f34f78d7012f73bdc8eb79574d6",
+      "truth": [
+        "src/_pytest/doctest.py"
+      ],
+      "top5": [
+        "src/_pytest/doctest.py",
+        "src/_pytest/compat.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/outcomes.py"
+      ]
+    },
+    {
+      "bug": 1139,
+      "fix": "34b6a4e5354dbd0e169de7cd22425bc34038dbf6",
+      "truth": [
+        "src/_pytest/_code/source.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 11933,
+      "fix": "1c36631c68427619646d9f12904cc513e48d472b",
+      "truth": [
+        "src/_pytest/recwarn.py"
+      ],
+      "top5": [
+        "src/_pytest/recwarn.py",
+        "src/_pytest/warnings.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/warning_types.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 12824,
+      "fix": "532b20103ecf9972f752353f20088c5cc878003b",
+      "truth": [
+        "src/_pytest/config/argparsing.py"
+      ],
+      "top5": [
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/main.py"
+      ]
+    },
+    {
+      "bug": 7940,
+      "fix": "35f21fdcfc9b5817a2aafc449dc5cff5aba83725",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/main.py"
+      ]
+    },
+    {
+      "bug": 14635,
+      "fix": "a933cf5de4d64192d1d588a851ca4e76eec71efc",
+      "truth": [
+        "src/_pytest/main.py"
+      ],
+      "top5": [
+        "src/_pytest/main.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 10128,
+      "fix": "b4e846616cbb0ba74dc548f7066b09d820f5dc05",
+      "truth": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/warnings.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/warnings.py",
+        "src/_pytest/recwarn.py",
+        "src/_pytest/unraisableexception.py",
+        "src/_pytest/logging.py"
+      ]
+    },
+    {
+      "bug": 14683,
+      "fix": "ef052d0bc481af97afb3fbd2aae24d8abce08604",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/main.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py"
+      ]
+    },
+    {
+      "bug": 12307,
+      "fix": "36704f9b54c40b3de715f5d5d28666faf566b843",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/python.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/assertion/truncate.py"
+      ]
+    },
+    {
+      "bug": 8914,
+      "fix": "d02c36266339ec7fab376db2e77d4e55ea165384",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/terminal.py"
+      ]
+    },
+    {
+      "bug": 14586,
+      "fix": "771ab77e131d19124daf0d558baaed38c9d4833e",
+      "truth": [
+        "src/_pytest/logging.py"
+      ],
+      "top5": [
+        "src/_pytest/logging.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/approx.py",
+        "src/_pytest/helpconfig.py",
+        "src/_pytest/pytester.py"
+      ]
+    },
+    {
+      "bug": 14675,
+      "fix": "f306da747e70403ca75ae6d9e1dd61f2ad1b8979",
+      "truth": [
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/assertion/_typing.py",
+        "src/_pytest/assertion/truncate.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/truncate.py",
+        "src/_pytest/assertion/_typing.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/assertion/__init__.py"
+      ]
+    },
+    {
+      "bug": 11502,
+      "fix": "28e86a6c2ae0173831e4925a4af89b02a2936d09",
+      "truth": [
+        "src/_pytest/config/findpaths.py"
+      ],
+      "top5": [
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/main.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 8321,
+      "fix": "0d6fbdeffa57c796123f62f81f7dd370d9b7ecdc",
+      "truth": [
+        "src/_pytest/_code/code.py"
+      ],
+      "top5": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/capture.py"
+      ]
+    },
+    {
+      "bug": 6997,
+      "fix": "aa4c208fc0f11f0572cf010f72fe497f46e81ec1",
+      "truth": [
+        "src/_pytest/terminal.py"
+      ],
+      "top5": [
+        "src/_pytest/terminal.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/junitxml.py",
+        "src/_pytest/reports.py",
+        "src/_pytest/runner.py"
+      ]
+    },
+    {
+      "bug": 14828,
+      "fix": "e739014f38d284f1ce57745cdd4e13392fb56165",
+      "truth": [
+        "src/_pytest/_code/code.py"
+      ],
+      "top5": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/unraisableexception.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 14884,
+      "fix": "2a9e201ee0ad4e593ff9ead05e4d1ef108324863",
+      "truth": [
+        "src/_pytest/cacheprovider.py"
+      ],
+      "top5": [
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/main.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/pathlib.py"
+      ]
+    },
+    {
+      "bug": 14864,
+      "fix": "d6f66d42df86624ed128b84ce57df3d173fe1b95",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/python.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/main.py",
+        "src/_pytest/_py/path.py"
+      ]
+    },
+    {
+      "bug": 13292,
+      "fix": "e9eb967ea2fbb037bbf679df7dd59ac285bdbfd2",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/_code/code.py"
+      ]
+    },
+    {
+      "bug": 14036,
+      "fix": "75e6815c55ac66dacf033ababa40c2a91b82e99c",
+      "truth": [
+        "src/_pytest/_code/code.py"
+      ],
+      "top5": [
+        "src/_pytest/raises.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/unraisableexception.py"
+      ]
+    },
+    {
+      "bug": 10210,
+      "fix": "b0de7356b509ed01777a485662e05a9dc8e23c67",
+      "truth": [
+        "src/_pytest/approx.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/monkeypatch.py"
+      ]
+    },
+    {
+      "bug": 14189,
+      "fix": "c7f9e75c5d3b04bf96e8389a9eac6d98da2be8f4",
+      "truth": [
+        "src/_pytest/logging.py"
+      ],
+      "top5": [
+        "src/_pytest/logging.py",
+        "src/_pytest/config/__init__.py",
+        "src/pytest/__init__.py",
+        "src/_pytest/warnings.py",
+        "src/_pytest/capture.py"
+      ]
+    },
+    {
+      "bug": 14445,
+      "fix": "51e9a9f148cd2509a31e3fa0d2b1b3204c2b0dd7",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/mark/expression.py"
+      ]
+    },
+    {
+      "bug": 14953,
+      "fix": "b0ca559dd01f4f056eeefdc4f67985008d3f3ea4",
+      "truth": [
+        "src/_pytest/main.py",
+        "src/_pytest/terminal.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/pytester.py"
+      ]
+    },
+    {
+      "bug": 14909,
+      "fix": "ae777851d8b324de5eb3d0e860c28b219ce3fcd8",
+      "truth": [
+        "src/_pytest/monkeypatch.py"
+      ],
+      "top5": [
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 10644,
+      "fix": "472b4de93d83c118e0d089a34918fd1210d9ebc8",
+      "truth": [
+        "src/_pytest/monkeypatch.py"
+      ],
+      "top5": [
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/legacypath.py",
+        "src/_pytest/python.py",
+        "src/_pytest/tmpdir.py"
+      ]
+    },
+    {
+      "bug": 15005,
+      "fix": "86c6c354e19d0c8713bb47d6cb1c4aaebea7cb6a",
+      "truth": [
+        "src/_pytest/approx.py",
+        "src/_pytest/warning_types.py",
+        "src/pytest/__init__.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/doctest.py"
+      ]
+    },
+    {
+      "bug": 14619,
+      "fix": "a315b97ce61f158bef9957152c8415fe743aa553",
+      "truth": [
+        "src/_pytest/mark/structures.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 14942,
+      "fix": "aceb21ab2fa19f91282adfdb978a6ae252b3b020",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/python.py",
+        "src/_pytest/main.py",
+        "src/_pytest/mark/structures.py"
+      ]
+    },
+    {
+      "bug": 15032,
+      "fix": "a453d653f92bfbdbfe47d2af9bfd8801860ff9e3",
+      "truth": [
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/helpconfig.py"
+      ],
+      "top5": [
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/helpconfig.py",
+        "src/_pytest/config/findpaths.py"
+      ]
+    },
+    {
+      "bug": 14552,
+      "fix": "f8ad1f6f95307ed5b7da9b73f1c585695bf2b51a",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/_code/source.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 15052,
+      "fix": "56a92c19d4a71152c594726efc9deb5f0e126e99",
+      "truth": [
+        "src/_pytest/compat.py"
+      ],
+      "top5": [
+        "src/_pytest/doctest.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/python.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 15043,
+      "fix": "6a0de9be56365e75ff30d75cee9654739ca95f97",
+      "truth": [
+        "src/_pytest/cacheprovider.py"
+      ],
+      "top5": [
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/junitxml.py",
+        "src/_pytest/warning_types.py",
+        "src/pytest/__init__.py",
+        "src/_pytest/pytester.py"
+      ]
+    },
+    {
+      "bug": 4569,
+      "fix": "f12c34b5efb3e2b0f349375c780dc3e6b462fa4f",
+      "truth": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/mark/__init__.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/python.py",
+        "src/_pytest/reports.py"
+      ],
+      "top5": [
+        "src/_pytest/nodes.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py"
+      ]
+    },
+    {
+      "bug": 9924,
+      "fix": "f9554ee56d264da285f3951ebfdf6f1d59ba4077",
+      "truth": [
+        "src/_pytest/doctest.py"
+      ],
+      "top5": [
+        "src/_pytest/doctest.py",
+        "src/_pytest/approx.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/outcomes.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 14912,
+      "fix": "980445e88fae083d9ff91649bd22913a8abbaf18",
+      "truth": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/pastebin.py",
+        "src/_pytest/python.py"
+      ],
+      "top5": [
+        "src/_pytest/recwarn.py",
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/python.py",
+        "src/_pytest/_code/code.py"
+      ]
+    },
+    {
+      "bug": 14412,
+      "fix": "b4a8bc6b823c78951f781a900ec0a533e154693b",
+      "truth": [
+        "src/_pytest/terminal.py"
+      ],
+      "top5": [
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/unittest.py"
+      ]
+    },
+    {
+      "bug": 6750,
+      "fix": "59200df778adf8079df6125d60662908ac0a0646",
+      "truth": [
+        "src/_pytest/compat.py"
+      ],
+      "top5": [
+        "src/_pytest/python.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/mark/structures.py"
+      ]
+    },
+    {
+      "bug": 12175,
+      "fix": "3e34325a991b0f3b77f2ca27a227addcc0570bc2",
+      "truth": [
+        "src/_pytest/_code/code.py"
+      ],
+      "top5": [
+        "src/_pytest/unittest.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/subtests.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 12223,
+      "fix": "8cb80978556fe0211d2f797216e171d7405e733d",
+      "truth": [
+        "src/_pytest/junitxml.py"
+      ],
+      "top5": [
+        "src/_pytest/junitxml.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/assertion/truncate.py"
+      ]
+    },
+    {
+      "bug": 15132,
+      "fix": "adf183f4d3113b50e6eefa488c0e2a37a782d14a",
+      "truth": [
+        "src/_pytest/faulthandler.py"
+      ],
+      "top5": [
+        "src/_pytest/faulthandler.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/config/argparsing.py"
+      ]
+    },
+    {
+      "bug": 11783,
+      "fix": "4fa645fe43855630b4492fc3fdec13050152f4ef",
+      "truth": [
+        "src/_pytest/config/__init__.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/pathlib.py"
+      ]
+    },
+    {
+      "bug": 15145,
+      "fix": "4e64e831268758cf0040c52c144e0f09f46cd8a3",
+      "truth": [
+        "src/_pytest/terminal.py"
+      ],
+      "top5": [
+        "src/_pytest/terminal.py",
+        "src/_pytest/junitxml.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/logging.py"
+      ]
+    },
+    {
+      "bug": 15172,
+      "fix": "7d646b595cf6e5e0111bbb41bac5e1f5cdf2881b",
+      "truth": [
+        "src/_pytest/_io/pprint.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/util.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/_io/pprint.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/terminal.py"
+      ]
+    },
+    {
+      "bug": 15284,
+      "fix": "4b3bb3cca4bb53ffe38473b7f29d832d42a4177b",
+      "truth": [
+        "src/_pytest/approx.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/warning_types.py",
+        "src/pytest/__init__.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/doctest.py"
+      ]
+    },
+    {
+      "bug": 15201,
+      "fix": "0212785e34eb635b3359e4eccc757de95bf39036",
+      "truth": [
+        "src/_pytest/runner.py",
+        "src/_pytest/subtests.py",
+        "src/_pytest/timing.py",
+        "src/_pytest/unittest.py"
+      ],
+      "top5": [
+        "src/_pytest/timing.py",
+        "src/_pytest/subtests.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/junitxml.py"
+      ]
+    },
+    {
+      "bug": 15290,
+      "fix": "08017d9ada4c72a7b6a78f7873c238070e24c982",
+      "truth": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/tmpdir.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/config/findpaths.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 15361,
+      "fix": "1b6f4419c6fe9371a8d8c52c12ed0a1577c2504a",
+      "truth": [
+        "src/_pytest/nodes.py"
+      ],
+      "top5": [
+        "src/_pytest/python.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/runner.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 15370,
+      "fix": "fc9a7ef678f64d17f1c03b619f3842ea1d127e74",
+      "truth": [
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/python.py"
+      ],
+      "top5": [
+        "src/_pytest/python.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/mark/__init__.py"
+      ]
+    },
+    {
+      "bug": 15337,
+      "fix": "50234b4e670064c42a4c29cb6258115a2079ba4c",
+      "truth": [
+        "src/_pytest/nodeid.py"
+      ],
+      "top5": [
+        "src/_pytest/reports.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 10406,
+      "fix": "9255aa01e48f47be636987293471a5b102d78c26",
+      "truth": [
+        "src/_pytest/compat.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/python.py",
+        "src/_pytest/warnings.py"
+      ],
+      "top5": [
+        "src/_pytest/python.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/mark/__init__.py"
+      ]
+    },
+    {
+      "bug": 15406,
+      "fix": "e550ae40b082af782082b904d2ca5a40f64c5abe",
+      "truth": [
+        "src/_pytest/terminal.py"
+      ],
+      "top5": [
+        "src/_pytest/terminal.py",
+        "src/_pytest/junitxml.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/outcomes.py"
+      ]
+    },
+    {
+      "bug": 7623,
+      "fix": "0ac456ab46cdfff1a5fd791b540cdc0361c6bbad",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/config/findpaths.py"
+      ]
+    },
+    {
+      "bug": 2353,
+      "fix": "ad958066c17c62e7df9be82c73aab8a26fcd7a71",
+      "truth": [
+        "src/_pytest/config/__init__.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/helpconfig.py",
+        "src/_pytest/pathlib.py"
+      ]
+    },
+    {
+      "bug": 15410,
+      "fix": "6ee1cb9c1dd5892ddf34f5e152128cf30015331e",
+      "truth": [
+        "src/_pytest/_io/terminalwriter.py"
+      ],
+      "top5": [
+        "src/_pytest/_io/terminalwriter.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/helpconfig.py",
+        "src/_pytest/logging.py"
+      ]
+    },
+    {
+      "bug": 15435,
+      "fix": "92a58b069eba8268cf08d546cd1b6a79ff781943",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 15174,
+      "fix": "67b5a463f2d66060a5190d4c2226c39400ae3a0e",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/_argcomplete.py",
+        "src/_pytest/cacheprovider.py"
+      ]
+    },
+    {
+      "bug": 15416,
+      "fix": "bac4ab901a7f4eee1116911b80467cf7afd86ce5",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/main.py",
+        "src/_pytest/legacypath.py"
+      ]
+    },
+    {
+      "bug": 15468,
+      "fix": "71e8b57bcd1c1f352d888f1eb4f8575b29804ad4",
+      "truth": [
+        "src/_pytest/logging.py"
+      ],
+      "top5": [
+        "src/_pytest/logging.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 15237,
+      "fix": "e3ad0868ef64756cb7755c11b031ae528eda32f3",
+      "truth": [
+        "src/_pytest/logging.py"
+      ],
+      "top5": [
+        "src/_pytest/logging.py",
+        "src/pytest/__init__.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/subtests.py",
+        "src/_pytest/threadexception.py"
+      ]
+    },
+    {
+      "bug": 13296,
+      "fix": "b5b89d99ef8e8b13f50f87e73aefb50eb5b6ada2",
+      "truth": [
+        "src/_pytest/config/__init__.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/main.py",
+        "src/_pytest/config/argparsing.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 15412,
+      "fix": "c04305d82d23fba9f9a9440b61f999eaeac03e87",
+      "truth": [
+        "src/_pytest/approx.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/warning_types.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 12731,
+      "fix": "461052fc4697c3c60d8bb629bc0b2a92a9ce651a",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/legacypath.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 9582,
+      "fix": "f8229198459edd2083b38436fce6ba54eb30d826",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/pytester.py"
+      ]
+    },
+    {
+      "bug": 15453,
+      "fix": "83fd69e144595ccf5e54511e43880e0e93649b71",
+      "truth": [
+        "src/_pytest/junitxml.py"
+      ],
+      "top5": [
+        "src/_pytest/junitxml.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/fixtures.py"
+      ]
+    },
+    {
+      "bug": 8748,
+      "fix": "bdb13e95c6bb9e13ab41ba9f43f0a104a6e18c49",
+      "truth": [
+        "src/_pytest/compat.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/mark/structures.py",
+        "src/_pytest/compat.py",
+        "src/_pytest/python.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 15570,
+      "fix": "29fb1dbcbb1355b15a60022a5670f3c8620789f8",
+      "truth": [
+        "src/_pytest/assertion/_compare_any.py"
+      ],
+      "top5": [
+        "src/_pytest/junitxml.py",
+        "src/_pytest/assertion/_compare_any.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/monkeypatch.py",
+        "src/_pytest/python.py"
+      ]
+    },
+    {
+      "bug": 15605,
+      "fix": "c426ed02ce1860197428a8d794dd4e1ddff2e033",
+      "truth": [
+        "src/_pytest/approx.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/pytest/__init__.py",
+        "src/_pytest/warning_types.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/monkeypatch.py"
+      ]
+    },
+    {
+      "bug": 15618,
+      "fix": "49ea458e0338e9911d2739fb8474aeccf25eab4b",
+      "truth": [
+        "src/_pytest/_py/path.py"
+      ],
+      "top5": [
+        "src/_pytest/_py/path.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/config/argparsing.py"
+      ]
+    },
+    {
+      "bug": 8835,
+      "fix": "45dea6ca71ae2a13164154fb1f4c0fb7fd0b2587",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/recwarn.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/pytester.py"
+      ]
+    },
+    {
+      "bug": 8654,
+      "fix": "7d9941133c44e191e86f7bda9eb7c445bf4a177c",
+      "truth": [
+        "src/_pytest/junitxml.py"
+      ],
+      "top5": [
+        "src/_pytest/junitxml.py",
+        "src/_pytest/python.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/terminal.py"
+      ]
+    },
+    {
+      "bug": 15642,
+      "fix": "2ff92706a723ffaa2fd9ec1662ef97b94404888d",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/capture.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/assertion/util.py",
+        "src/_pytest/approx.py"
+      ]
+    },
+    {
+      "bug": 15565,
+      "fix": "281e8636a5634f9cf63ebad8b8330e8f9aeb5247",
+      "truth": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/deprecated.py"
+      ],
+      "top5": [
+        "src/_pytest/deprecated.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/python.py"
+      ]
+    },
+    {
+      "bug": 10651,
+      "fix": "d97ba6e2ada75abc22858565c50382edb20fd792",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/legacypath.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/_py/path.py"
+      ]
+    },
+    {
+      "bug": 15637,
+      "fix": "1ea3d2a3d4b1d1f58907e2764291d3149d44c242",
+      "truth": [
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/assertion/truncate.py",
+        "src/_pytest/faulthandler.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/tmpdir.py"
+      ],
+      "top5": [
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/assertion/truncate.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/assertion/__init__.py"
+      ]
+    },
+    {
+      "bug": 15376,
+      "fix": "d44655787fe62ea915000c8f138ee0045103c908",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/helpconfig.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/doctest.py"
+      ]
+    },
+    {
+      "bug": 11805,
+      "fix": "9db96df38251e6214b4be103d2aa21897594fbd4",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/_argcomplete.py",
+        "src/_pytest/legacypath.py",
+        "src/_pytest/capture.py"
+      ]
+    },
+    {
+      "bug": 15483,
+      "fix": "7586d9531944a185895592449c0ffad1b8e41991",
+      "truth": [
+        "src/_pytest/runner.py"
+      ],
+      "top5": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/nodes.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 15684,
+      "fix": "d1be9125e96cf00b919825f2a764d5de7f2ca8e0",
+      "truth": [
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/config/__init__.py"
+      ],
+      "top5": [
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/truncate.py",
+        "src/_pytest/outcomes.py"
+      ]
+    },
+    {
+      "bug": 15341,
+      "fix": "0a444c57b16a920aba94bbfe07a5ccf7cfdc2639",
+      "truth": [
+        "src/_pytest/pathlib.py"
+      ],
+      "top5": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 15378,
+      "fix": "aca0a38baba37dbabd54d6323710ee3150216034",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/main.py",
+        "src/_pytest/tmpdir.py"
+      ]
+    },
+    {
+      "bug": 15295,
+      "fix": "0a323d2d6a3e528c57919747cb2332417612b4d8",
+      "truth": [
+        "src/_pytest/cacheprovider.py"
+      ],
+      "top5": [
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/main.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/tmpdir.py"
+      ]
+    },
+    {
+      "bug": 14940,
+      "fix": "a3853d0f0dd67d34fa133ea95e99899035751ba4",
+      "truth": [
+        "src/_pytest/_code/code.py"
+      ],
+      "top5": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/outcomes.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/reports.py"
+      ]
+    },
+    {
+      "bug": 13218,
+      "fix": "f1ae339ba437278db7ead24e014fc32013a6000f",
+      "truth": [
+        "src/_pytest/approx.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/deprecated.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 13986,
+      "fix": "43771998b98b3016849ba99f7f848e7ab07893f3",
+      "truth": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/unittest.py"
+      ],
+      "top5": [
+        "src/_pytest/unittest.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 15572,
+      "fix": "d724b39372f859f2ef4f95fab1d7bfdd27c6234f",
+      "truth": [
+        "src/_pytest/raises.py"
+      ],
+      "top5": [
+        "src/_pytest/raises.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/approx.py",
+        "src/_pytest/recwarn.py",
+        "src/_pytest/python.py"
+      ]
+    },
+    {
+      "bug": 15704,
+      "fix": "10089ddf7e3740427806acb64074af96203d463c",
+      "truth": [
+        "src/_pytest/_code/source.py"
+      ],
+      "top5": [
+        "src/_pytest/_code/code.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/_code/source.py",
+        "src/_pytest/outcomes.py"
+      ]
+    },
+    {
+      "bug": 15310,
+      "fix": "ac98dd5dc43034f7d5f7f19519e2ef3e51a20fd7",
+      "truth": [
+        "src/_pytest/assertion/_compare_mapping.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/_compare_mapping.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/raises.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    },
+    {
+      "bug": 14717,
+      "fix": "0c96a2979c9751db93514103d568ea996b987b69",
+      "truth": [
+        "src/_pytest/assertion/_compare_set.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/_compare_sequence.py",
+        "src/_pytest/assertion/util.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 13198,
+      "fix": "35ace931358c9907d4f06f62612b55e92dfbb080",
+      "truth": [
+        "src/_pytest/assertion/rewrite.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/util.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/assertion/__init__.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 15316,
+      "fix": "f79d2749669abdb531bee8c696a430bdf42ddde8",
+      "truth": [
+        "src/_pytest/runner.py"
+      ],
+      "top5": [
+        "src/_pytest/runner.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/terminal.py",
+        "src/_pytest/unittest.py",
+        "src/_pytest/main.py"
+      ]
+    },
+    {
+      "bug": 15471,
+      "fix": "f0755bcb5acb31a7f74ce5bffc35a00952ae1dcb",
+      "truth": [
+        "src/_pytest/pytester.py"
+      ],
+      "top5": [
+        "src/_pytest/pytester.py",
+        "src/_pytest/config/__init__.py",
+        "src/_pytest/legacypath.py",
+        "src/_pytest/_py/path.py",
+        "src/_pytest/_argcomplete.py"
+      ]
+    },
+    {
+      "bug": 15699,
+      "fix": "e06370fc43763ba3ab6682717f1bf59b23386d99",
+      "truth": [
+        "src/_pytest/pathlib.py",
+        "src/_pytest/tmpdir.py"
+      ],
+      "top5": [
+        "src/_pytest/tmpdir.py",
+        "src/_pytest/pathlib.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/cacheprovider.py",
+        "src/_pytest/assertion/rewrite.py"
+      ]
+    },
+    {
+      "bug": 10372,
+      "fix": "efd04fef10e267b3d2c5e91f918a297f73483adb",
+      "truth": [
+        "src/_pytest/assertion/compare_text.py"
+      ],
+      "top5": [
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/_code/code.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/doctest.py",
+        "src/_pytest/compat.py"
+      ]
+    },
+    {
+      "bug": 440,
+      "fix": "dd9510d0655af249f78dc2cf4e2825d638c3e129",
+      "truth": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/runner.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/runner.py",
+        "src/_pytest/python.py",
+        "src/_pytest/capture.py",
+        "src/_pytest/hookspec.py"
+      ]
+    },
+    {
+      "bug": 13652,
+      "fix": "a7c379643b67faedab706756dc5d6ad7dc4315fc",
+      "truth": [
+        "src/_pytest/assertion/_compare_sequence.py"
+      ],
+      "top5": [
+        "src/_pytest/approx.py",
+        "src/_pytest/assertion/rewrite.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/python.py",
+        "src/_pytest/nodes.py"
+      ]
+    },
+    {
+      "bug": 4497,
+      "fix": "cd1571f24f2092e0a3e11a50d93eff758bc52eee",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/skipping.py",
+        "src/_pytest/fixtures.py",
+        "src/_pytest/python.py",
+        "src/_pytest/logging.py",
+        "src/_pytest/junitxml.py"
+      ]
+    },
+    {
+      "bug": 14800,
+      "fix": "083dabb1e5bd283e70a1fa1ed46cb44aecb95e61",
+      "truth": [
+        "src/_pytest/fixtures.py"
+      ],
+      "top5": [
+        "src/_pytest/fixtures.py",
+        "src/_pytest/hookspec.py",
+        "src/_pytest/runner.py",
+        "src/_pytest/pytester.py",
+        "src/_pytest/config/__init__.py"
+      ]
+    }
+  ]
+}
