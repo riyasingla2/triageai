@@ -18,9 +18,32 @@ flowchart LR
 
 ## Results
 
-Test set: the 100 most recent usable pytest bug fixes (June 26 to December 24, 2026). Weights were
-chosen on the 100 fixes before those. Each bug is searched against the code as it was just before its
-fix, using only earlier fixes, with about 81 files to choose from. Brackets are 95% bootstrap intervals.
+### Real GitHub issues (main result)
+
+Test set: the 100 most recently fixed usable pytest issues. Weights were chosen on the 100 before those,
+and the test set was run once. Each issue is searched against the code as it was just before its fix,
+using only earlier fixes. Brackets are 95% bootstrap intervals.
+
+| System | Hit@1 | Hit@5 | Recall@5 | MRR |
+|---|---|---|---|---|
+| code search (BM25 baseline) | 0.57 [0.47, 0.67] | 0.80 [0.72, 0.88] | 0.72 [0.64, 0.80] | 0.68 [0.61, 0.76] |
+| most-fixed files (no bug text) | 0.03 [0.00, 0.07] | 0.37 [0.28, 0.46] | 0.29 [0.21, 0.38] | 0.19 [0.15, 0.24] |
+| graph only | 0.32 [0.23, 0.41] | 0.62 [0.52, 0.71] | 0.55 [0.46, 0.64] | 0.46 [0.38, 0.54] |
+| hybrid (weights tuned on dev) | 0.55 [0.45, 0.65] | 0.84 [0.76, 0.91] | 0.76 [0.68, 0.83] | 0.68 [0.60, 0.75] |
+| **hybrid minus baseline** | -0.02 [-0.10, +0.06] | +0.04 [+0.01, +0.08] | +0.04 [+0.00, +0.08] | -0.00 [-0.05, +0.04] |
+
+- With the graph, a correct file is in the top 5 for **84% of issues, against 80%** for code search alone.
+- It does **not** improve the first suggestion (55% against 57%, well within noise).
+- So the graph helps build a better shortlist, not a better single guess.
+- Four measures were compared without naming a main one in advance, so treat the small gain with care.
+- Some of these issues are feature requests, and an issue's text may have been edited after the fix.
+- LLM mode has not been evaluated. The tables are search mode only.
+
+### Changelog descriptions (easier)
+
+The same test using pytest's own changelog entries as the bug text, for fixes from June 26 to
+December 24, 2026. These are written alongside the fix, and 34 of 100 name the fixed file's module, so the
+scores are higher than a real user's report would get.
 
 | System | Hit@1 | Hit@5 | Recall@5 | MRR |
 |---|---|---|---|---|
@@ -29,15 +52,6 @@ fix, using only earlier fixes, with about 81 files to choose from. Brackets are 
 | graph only | 0.53 [0.43, 0.63] | 0.82 [0.74, 0.89] | 0.76 [0.68, 0.83] | 0.66 [0.58, 0.74] |
 | hybrid (weights tuned on dev) | 0.75 [0.66, 0.83] | 0.92 [0.86, 0.97] | 0.88 [0.82, 0.93] | 0.83 [0.76, 0.89] |
 | **hybrid minus baseline** | +0.06 [+0.00, +0.13] | +0.01 [+0.00, +0.03] | +0.02 [+0.00, +0.05] | +0.04 [+0.01, +0.08] |
-
-- Adding the graph improves average ranking slightly (MRR +0.04). Hit@5 barely changes, because plain
-  code search is already strong here.
-- **These numbers are probably optimistic.** The bug text is pytest's changelog entry, written alongside
-  the fix. It is cleaner than a user's report, and in 34 of 100 cases it names the fixed file's module.
-  Hit@1 is 0.88 on those 34 and 0.68 on the other 66.
-- LLM mode has not been evaluated. The table is search mode only.
-
-Next: rerun on real issue text with `ingest --github` and `evaluate --source github_issue`.
 
 ## Run it
 
@@ -58,12 +72,13 @@ The API is at http://localhost:8000/docs. It has no login, so it only listens on
 `.env` file (git ignores it), run `docker compose up -d` again, then:
 
 ```bash
-docker compose exec api python -m triageai ingest --github --limit 3000
+docker compose exec api python -m triageai ingest --github
 docker compose exec api python -m triageai evaluate --source github_issue --dev-only
 ```
 
 Use `--dev-only` while changing anything, and run the test set once at the end. This set contains every
-closed issue linked to a fix, including some feature requests. If it finds too few, raise `--limit`.
+closed issue linked to a fix, including some feature requests. The **evaluate** workflow in the Actions tab
+runs the same thing on GitHub, with no token to set up.
 
 **LLM mode.** Add `--llm`. It uses Ollama on your machine by default (`ollama pull qwen2.5:7b`). Set
 `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` for another OpenAI-compatible service. On Linux, Ollama must
